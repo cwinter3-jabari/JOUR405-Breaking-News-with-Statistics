@@ -3,22 +3,9 @@ title: "Reporters Without Boarders Data Analysis"
 output: html_notebook
 ---
 
-
-Homework for Nov 16.
-
-The two main test I was considering doing was:
-
-1. Confidence Interval/Margin of error (Setting a margin of error/confidence interval can help me know how far off my averages might be.)
-
-2. A T-test via random sampling. (I can see if I take a random sample of 10 countries from the Americas and random sample of 10 countries from elsewhere and run a t-test the percentage change of countries from the Americas will always be lower.)
-
-
-
-
-
 In my final project, I will be looking at Reporters Without Boarder's World Freedom Index. The international nonprofit's mission is to defend the freedom of information by protecting journalists worldwide.
 
-Every year, RSF publishes their World Press Freedom Index, a chart that tracks 180 countries' state of journalism. They look at factors including:
+Every year, RSF publishes their World Press Freedom Index, a chart that tracks 180 countries' state of journalism. A country's state of journalism is made up of several measurable factors that RSF look at:
 
 1. If journalists can make a livable wage (Economic factor)
 2. If journalists are viewed as helpers of society (Social factor)
@@ -26,8 +13,7 @@ Every year, RSF publishes their World Press Freedom Index, a chart that tracks 1
 4. If journalists are safe reporting in their country (Safety factor)
 5. If laws support the work of journalists (Legal factor)
 
-
-All of these factors are added together to give a country an overall grade, scoring a country's state of journalism. These scores change from year to year as a country's state of journalism improves or worsens.
+RSF add of these factors are added together to give a country an overall grade, scoring a country's state of journalism. These scores change from year to year as a country's state of journalism improves or worsens.
 
 In my final project, I will see if countries in the Americas experienced larger drops in overall scores from 2025 - 2026 compared to the rest of the world.
 
@@ -73,7 +59,7 @@ score_changes <- freedom_index_2026 |>
   )
 ```
 
-Now let's see what the America look like
+Now let's see what the countries in the Americas look like:
 
 ```{r}
 score_changes |> filter(americas == "Yes")
@@ -105,17 +91,13 @@ ggplot(score_changes, aes(x = americas, y = pct_change)) +
        y = "Percentage Change (%)",
        caption = "Source: Reporters Without Borders")
 ```
-# (Ask Derek about how to adjust the size an with of your box plots)!!
 
-
-
-Now, let's try a t-test to see if our findings our statsically significant.
+Now, let's try a t-test to see if our findings our statistically significant.
 
 **Null Hypothesis (H₀):** The average score is the same in both groups.
 
 **Alternative Hypothesis (H₁):** The average score is not the same in both groups.
 
-(I used AI to help me with this part. I was confused if I needed to split the two groups that were in a single data frame. AI told me that I needed to make another data frame that mutate the first to give me the categories I need to make the t-test possible.)
 ```{r}
 score_changes_grouped <- score_changes |>
   mutate(
@@ -125,4 +107,15 @@ score_changes_grouped <- score_changes |>
 t.test(pct_change ~ region_group, data = score_changes_grouped)
 ```
 
-With a p-value of 0.408, the drop is not statically significant. We cannot drop the null. Though, the drop is still there.
+With a p-value of 0.408, the drop is not statistically significant. We cannot drop the null. Though, the drop is still there.
+
+
+### My Story Pitch
+
+The main finding of my project is that countries in the Americas saw a larger drop in their Press Freedom Scores. However, after a t-test, I know that this change is not statistically significant. I still think this makes for an interesting story.
+
+Story Headline: American vs. Rest of World: No Clear Split
+
+It is common assumption that countries in the Americas and countries in the rest of the world are moving in different directions, splitting cleanly in most cases. However, looking at the data, a t-test shows no statistically significant different between the two parts of the world. This story could explore how similar these both sides of the world actually are, challenging what readers thought they knew.
+
+One problem I could run into is getting in contact with journalism in countries where being a journalist is dangerous.
