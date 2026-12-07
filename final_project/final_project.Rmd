@@ -116,6 +116,6 @@ The main finding of my project is that countries in the Americas saw a larger dr
 
 Story Headline: American vs. Rest of World: No Clear Split
 
-It is common assumption that countries in the Americas and countries in the rest of the world are moving in different directions, splitting cleanly in most cases. However, looking at the data, a t-test shows no statistically significant different between the two parts of the world. This story could explore how similar these both sides of the world actually are, challenging what readers thought they knew.
+It is common assumption that countries in the Americas and countries in the rest of the world are moving in different directions, splitting cleanly in most cases. However, looking at the Reporting Without Boarders' World Freedom Index, a t-test shows no statistically significant different between the two parts of the world. This story could explore how similar these both sides of the world actually are, challenging what readers thought they knew.
 
-One problem I could run into is getting in contact with journalism in countries where being a journalist is dangerous.
+One problem I could run into is getting in contact with journalists in countries where being a journalist is dangerous.
